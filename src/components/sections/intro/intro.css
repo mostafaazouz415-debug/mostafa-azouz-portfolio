@@ -1,0 +1,94 @@
+/* Intro overlay — only shown while <html> has .intro-active (set before first paint). */
+.intro { display: none; }
+html.intro-active { overflow: hidden; }
+html.intro-active .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--color-ink);
+  color: var(--color-card);
+}
+.intro > * { grid-area: 1 / 1; visibility: hidden; }
+.intro-lead {
+  max-width: 14em;
+  padding-inline: 24px;
+  text-align: center;
+  font: 800 clamp(30px, 5vw, 68px) / 1.12 var(--font-display);
+}
+:lang(ar) .intro-lead { font-weight: 700; line-height: 1.5; }
+.intro-step {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  font: 800 clamp(44px, 8vw, 120px) / 1 var(--font-display);
+}
+:lang(ar) .intro-step { font-weight: 700; line-height: 1.4; }
+.intro-step-num {
+  font: 600 clamp(14px, 1.4vw, 20px) / 1 var(--font-ui);
+  color: var(--color-accent);
+}
+.intro-end {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  visibility: visible;
+}
+.intro-final {
+  font: 800 clamp(64px, 12vw, 180px) / 1 var(--font-display);
+  color: var(--color-accent);
+  visibility: hidden;
+  will-change: transform;
+}
+:lang(ar) .intro-final { font-weight: 700; line-height: 1.4; }
+.intro-tagline {
+  font: 600 clamp(18px, 2.2vw, 30px) / 1.2 var(--font-heading);
+  visibility: hidden;
+}
+.intro-skip {
+  align-self: end;
+  justify-self: end;
+  margin: 24px;
+  visibility: visible;
+  font: 500 12px / 1 var(--font-ui);
+  letter-spacing: 0.08em;
+  color: rgb(245 245 245 / 0.45);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.intro-skip:hover { color: var(--color-card); }
+
+/* sound: on / off, or "tap for sound" while the browser keeps audio blocked */
+.intro-sound {
+  align-self: end;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 24px;
+  visibility: visible;
+  font: 500 12px / 1 var(--font-ui);
+  letter-spacing: 0.08em;
+  color: rgb(245 245 245 / 0.45);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+:lang(ar) .intro-sound,
+:lang(ar) .intro-skip { letter-spacing: 0; font-size: 13px; }
+.intro-sound:hover,
+.intro-sound[data-state="blocked"] { color: var(--color-card); }
+.intro-sound-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.intro-sound-bars i { width: 2px; height: 100%; background: currentColor; border-radius: 1px; transform-origin: bottom; transform: scaleY(0.3); }
+.intro-sound[data-state="on"] .intro-sound-bars i { animation: intro-eq 0.9s ease-in-out infinite alternate; }
+.intro-sound[data-state="on"] .intro-sound-bars i:nth-child(2) { animation-delay: -0.3s; }
+.intro-sound[data-state="on"] .intro-sound-bars i:nth-child(3) { animation-delay: -0.6s; }
+.intro-sound[data-state="blocked"] .intro-sound-bars i { transform: scaleY(0.55); }
+@keyframes intro-eq { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+
+/* chrome waits for the intro: paused at its first (hidden) frame */
+html.intro-active .nav-header,
+html.intro-active .chapter-progress { animation-play-state: paused; }
+html.intro-active .cursor-ring,
+html.intro-active .cursor-dot { opacity: 0; }

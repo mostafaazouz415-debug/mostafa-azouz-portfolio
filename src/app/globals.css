@@ -1,0 +1,386 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/*
+ * Design system "Editorial Light" — source of truth is the Figma frame
+ * "Hero B — EN (1440)" (file Mostafa Azouz, node 19:294) and the design-system skill.
+ * Always use logical properties (ms-/me-/ps-/pe-, start/end) so layouts work in LTR and RTL.
+ */
+@theme {
+  --color-page: #e6e6e6;
+  --color-card: #f5f5f5;
+  --color-surface: #ffffff;
+  --color-ink: #0e0e0e;
+  --color-ink-2: #3a3a3a;
+  --color-ink-3: #4a4a4a;
+  --color-muted: #9a9a9a;
+  --color-faint: #c9c9c9;
+  --color-accent: #d49927;
+  --color-accent-ink: #b47f16;
+  --color-line: rgb(20 20 20 / 0.08);
+
+  --font-display: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
+  --font-heading: var(--font-baskerville), Georgia, serif;
+  --font-body: var(--font-caslon), Georgia, serif;
+  --font-script: var(--font-delafield), cursive;
+  --font-ui: var(--font-montserrat), system-ui, sans-serif;
+
+  --radius-card: 28px;
+  --radius-chip: 10px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html:lang(ar) {
+  --font-display: var(--font-amiri), serif;
+  --font-heading: var(--font-amiri), serif;
+  --font-body: var(--font-amiri), serif;
+  --font-script: var(--font-ruqaa), serif;
+  --font-ui: var(--font-readex), system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-page);
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Shared horizontal rhythm (desktop). --hu is one Figma px of the hero card (1376 x 852, inside
+ * 32px page padding); --hero-margin is the hero's side margin from the card edge to its text column.
+ * Every chapter's gutter and the chapter-progress position derive from it, so all sections line up.
+ */
+@media (min-width: 1024px) {
+  :root {
+    --hu: min(calc((var(--vw, 100vw) - 64px) / 1376), calc((max(100svh, 720px) - 64px) / 852));
+    --hero-margin: max(calc(48 * var(--hu)), calc((var(--vw, 100vw) - 64px) / 2 - 640 * var(--hu)));
+  }
+}
+
+/* rotated ribbons and parallax layers must never create a horizontal scrollbar */
+main {
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-card);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 46px;
+  padding-inline: 24px;
+  border-radius: 34px;
+  font: 700 14px/1 var(--font-body);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+:lang(ar) .btn { font-size: 16px; }
+
+.btn-solid {
+  background: var(--color-ink);
+  color: #f9f9f9;
+}
+/* gold fill sweeps in from the inline-start edge */
+.btn-solid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.9s linear;
+}
+[dir="rtl"] .btn-solid::before { transform-origin: right center; }
+
+/* gold variant: ink sweeps in */
+.btn-accent {
+  background: #fff;
+  color: var(--color-ink);
+  transition: scale 0.25s var(--ease-out-quint);
+}
+.btn-accent::before {
+  background: var(--color-accent);
+}
+@media (hover: hover) {
+}
+
+/* label + arrow circle (the circle "reloads" its arrow on hover; the label never moves) */
+.btn-arrowed {
+  gap: 14px;
+  padding-inline: 22px 6px;
+}
+.btn-circle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--color-card);
+  color: var(--color-ink);
+  transition: background-color 0.9s linear, color 0.9s linear;
+}
+.btn-accent .btn-circle { background: var(--color-ink); color: #fff; }
+.btn-arrow {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: transform 0.9s linear;
+}
+.btn-arrow--in { transform: translate(-140%, 140%); }
+[dir="rtl"] .btn-arrow svg { transform: scaleX(-1); }
+[dir="rtl"] .btn-arrow--in { transform: translate(140%, 140%); }
+@media (hover: hover) {
+  .btn-arrowed:hover .btn-arrow--out { transform: translate(140%, -140%); }
+  [dir="rtl"] .btn-arrowed:hover .btn-arrow--out { transform: translate(-140%, -140%); }
+  .btn-arrowed:hover .btn-arrow--in { transform: none; }
+  .btn-accent:hover .btn-circle { background: var(--color-ink); color: var(--color-accent); }
+}
+.btn-arrowed:focus-visible .btn-arrow--out { transform: translate(140%, -140%); }
+.btn-arrowed:focus-visible .btn-arrow--in { transform: none; }
+
+/* text link: underline retracts then redraws on hover */
+.btn-link {
+  min-height: 46px;
+  padding-inline: 2px;
+  border-radius: 0;
+  color: var(--color-ink);
+  overflow: visible;
+}
+.btn-link .btn-label::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.05em;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right center;
+  transition: transform 0.5s var(--ease-out-expo), background-color 0.6s ease;
+}
+[dir="rtl"] .btn-link .btn-label::after { transform-origin: left center; }
+
+.btn-label {
+  position: relative;
+  display: inline-block;
+}
+
+@media (hover: hover) {
+  .btn-solid:hover::before { transform: scaleX(1); }
+  /* underline retracts, then slowly redraws in gold */
+  .btn-link:hover .btn-label::after {
+    background: var(--color-accent);
+    height: 2px;
+    animation: underline-redraw 1.25s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+.btn-solid:focus-visible::before { transform: scaleX(1); }
+
+@keyframes underline-redraw {
+  0% { transform: scaleX(1); transform-origin: right center; }
+  45% { transform: scaleX(0); transform-origin: right center; }
+  46% { transform: scaleX(0); transform-origin: left center; }
+  100% { transform: scaleX(1); transform-origin: left center; }
+}
+
+/* press feedback (scale on its own property, independent of transform) */
+.btn-press {
+  transition: scale 0.25s var(--ease-out-quint);
+}
+.btn-press:active {
+  scale: 0.95;
+}
+
+.ripple {
+  position: absolute;
+  z-index: -1;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.4);
+  pointer-events: none;
+}
+
+/* ---------- Navbar (CSS-only motion) ---------- */
+/* navbar sits in the hero and scrolls away with it; its "Let's talk" stays gold */
+.nav-talk { background: var(--color-accent); color: var(--color-ink); }
+.nav-talk::before { background: var(--color-ink); }
+@media (hover: hover) { .nav-talk:hover { color: #fff; transition: color 0.9s linear; } }
+.nav-header {
+  /* backwards (not both): once finished, the animation must not hold transform, or hide-on-scroll breaks */
+  animation: nav-enter 0.7s var(--ease-out-quint) backwards;
+  transition: transform 0.6s var(--ease-out-quint);
+}
+.nav-header[data-hidden] { transform: translateY(-130%); }
+/* inner pages have no hero sequence to wait for */
+html:not(.is-home) .nav-header { animation-delay: 0s !important; }
+@keyframes nav-enter {
+  from { opacity: 0; transform: translateY(-40px); }
+}
+.nav-pill {
+  position: absolute;
+  z-index: 0;
+  top: 6px;
+  left: 0;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgb(14 14 14 / 0.1);
+  background: rgb(14 14 14 / 0.07);
+  opacity: 0;
+  transition: transform 0.45s var(--ease-out-quint), width 0.45s var(--ease-out-quint), opacity 0.3s;
+  pointer-events: none;
+}
+.nav-burger-line {
+  position: absolute;
+  inset-inline: 0;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.35s var(--ease-out-quint);
+}
+.nav-burger-line--top { top: 0; }
+.nav-burger-line--bottom { bottom: 0; }
+.nav-burger[data-open] .nav-burger-line--top { transform: translateY(5.25px) rotate(45deg); }
+.nav-burger[data-open] .nav-burger-line--bottom { transform: translateY(-5.25px) rotate(-45deg); }
+
+.nav-menu {
+  visibility: hidden;
+  clip-path: circle(0% at 50% 0%);
+  transition: clip-path 0.7s var(--ease-out-quint), visibility 0s linear 0.7s;
+}
+.nav-menu[data-open] {
+  visibility: visible;
+  clip-path: circle(150% at 50% 0%);
+  transition: clip-path 0.7s var(--ease-out-quint), visibility 0s;
+}
+.nav-menu-link {
+  transform: translateY(110%);
+  transition: transform 0.7s var(--ease-out-quint);
+}
+.nav-menu[data-open] .nav-menu-link { transform: none; }
+.nav-menu-foot {
+  opacity: 0;
+  transition: opacity 0.5s 0.45s;
+}
+.nav-menu[data-open] .nav-menu-foot { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-header { animation: none; }
+  .nav-header,
+  .nav-pill,
+  .nav-burger-line,
+  .nav-menu,
+  .nav-menu-link,
+  .nav-menu-foot { transition-duration: 0s !important; transition-delay: 0s !important; }
+}
+
+/* ---------- Chapter progress ---------- */
+.chapter-progress { animation: chapter-enter 0.8s var(--ease-out-quint) backwards; }
+@keyframes chapter-enter { from { opacity: 0; } }
+.chapter-counter,
+.chapter-ring { transition: transform 0.55s var(--ease-out-quint); }
+.chapter-tip {
+  opacity: 0;
+  translate: 8px 0;
+  transition: opacity 0.3s, translate 0.3s var(--ease-out-quint);
+}
+[dir="rtl"] .chapter-tip { translate: -8px 0; }
+li:hover > .chapter-tip,
+.peer:focus-visible ~ .chapter-tip { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .chapter-progress { animation: none; }
+  .chapter-counter, .chapter-ring, .chapter-tip { transition: none; }
+}
+
+/* ---------- Custom cursor ---------- */
+.cursor-ring,
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  pointer-events: none;
+  border-radius: 50%;
+  visibility: hidden;
+  will-change: transform;
+}
+/* No mix-blend-mode: blending a moving fixed layer forces the whole page to re-composite every
+   frame. The cursor switches colour on dark sections instead (html[data-cursor-tone="dark"]). */
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgb(14 14 14 / 0.6);
+  transition: background-color 0.35s, border-color 0.35s;
+}
+html[data-cursor-tone="dark"] .cursor-ring { border-color: rgb(245 245 245 / 0.75); }
+html[data-cursor-tone="dark"] .cursor-dot { background: var(--color-card); }
+.cursor-view {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: var(--color-card);
+  font: 600 14px / 1 var(--font-ui);
+  pointer-events: none;
+  visibility: hidden;
+  will-change: transform;
+}
+.cursor-ring[data-state="hover"],
+html[data-cursor-tone="dark"] .cursor-ring[data-state="hover"] {
+  border-color: var(--color-accent);
+  background: rgb(212 153 39 / 0.14);
+}
+.cursor-ring[data-state="invert"] {
+  border-color: transparent;
+  background: rgb(212 153 39 / 0.22);
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--color-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-solid::before,
+  .btn-link .btn-label::after { transition: none; animation: none; }
+}

@@ -1,0 +1,308 @@
+/*
+ * Project detail page (Editorial Light). Shares .pw-inner / .pw-card / .pw-cta with the
+ * all-projects page. Motion: [data-reveal] blocks rise in once (transform/opacity only).
+ */
+.pd { background: var(--color-card); color: var(--color-ink); }
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s linear, transform 1s var(--ease-out-expo);
+}
+[data-reveal][data-in] { opacity: 1; transform: none; }
+
+/* ---------- title ---------- */
+.pd-head { padding-block: clamp(130px, 12vw, 170px) clamp(28px, 3vw, 44px); }
+.pd-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid rgb(14 14 14 / 0.16);
+  border-radius: 999px;
+  font: 600 12px / 1 var(--font-ui);
+  color: var(--color-ink-2);
+  text-decoration: none;
+  transition: background-color 0.45s linear, border-color 0.45s linear, color 0.45s linear;
+}
+.pd-tag-star { width: 12px; height: 12px; color: var(--color-accent); transition: color 0.45s linear; }
+/* hover: the tag turns orange — it opens all projects of this type */
+@media (hover: hover) {
+  .pd-tag:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-ink); }
+  .pd-tag:hover .pd-tag-star { color: var(--color-ink); }
+}
+.pd-tag:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.pd-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 24px;
+  margin-block-start: 22px;
+}
+.pd-title { font: 800 clamp(48px, 5.6vw, 92px) / 0.98 var(--font-display); letter-spacing: -0.01em; }
+.pd-kind {
+  margin-block-end: 0.7em;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  font: 600 12px / 1 var(--font-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-card);
+  white-space: nowrap;
+}
+.pd-tagline {
+  margin-block-start: 14px;
+  font: 400 clamp(17px, 1.35vw, 21px) / 1.5 var(--font-body);
+  color: var(--color-ink-2);
+}
+
+/* ---------- banner ---------- */
+.pd-banner-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--color-page);
+  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.35);
+}
+.pd-banner-frame img { display: block; width: 100%; height: auto; }
+.pd-banner-ph { position: relative; aspect-ratio: 16 / 7; }
+
+/* ---------- facts | story ---------- */
+.pd-body {
+  display: grid;
+  gap: clamp(40px, 5vw, 80px);
+  padding-block: clamp(56px, 6vw, 96px);
+}
+@media (min-width: 1024px) {
+  .pd-body { grid-template-columns: minmax(260px, 4fr) 8fr; align-items: start; }
+  /* the facts stay in view while the story scrolls (the reference leaves this column empty) */
+  .pd-facts { align-self: stretch; } /* full column height, so the inner block can stick */
+  .pd-facts-inner { position: sticky; top: 32px; }
+}
+.pd-dl { border-block-start: 1px solid rgb(14 14 14 / 0.14); }
+.pd-row {
+  display: grid;
+  gap: 8px;
+  padding-block: 16px;
+  border-block-end: 1px solid rgb(14 14 14 / 0.14);
+}
+.pd-row dt {
+  font: 600 11px / 1 var(--font-ui);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.pd-row dd { font: 400 17px / 1.45 var(--font-body); color: var(--color-ink); }
+/* phones and tablets: short facts sit two per row, so the column doesn't push the story far down */
+@media (max-width: 1023px) {
+  .pd-dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  .pd-row--wide { grid-column: 1 / -1; }
+  .pd-row dd { font-size: 16px; }
+}
+.pd-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 2px; }
+.pd-chips li {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  font: 600 12px / 1 var(--font-ui);
+  color: var(--color-card);
+}
+.pd-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-block-start: 28px; }
+
+.pd-label {
+  font: 600 11px / 1 var(--font-ui);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent-ink);
+}
+.pd-label-num { color: var(--color-ink); margin-inline-end: 6px; }
+.pd-about-text {
+  margin-block-start: 18px;
+  font: 400 clamp(18px, 1.45vw, 22px) / 1.6 var(--font-body);
+  color: var(--color-ink);
+  text-wrap: pretty;
+}
+.pd-about-text + .pd-about-text { color: var(--color-ink-2); font-size: clamp(16px, 1.2vw, 18px); }
+.pd-note {
+  margin-block-start: 22px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgb(14 14 14 / 0.05);
+  font: 500 13px / 1.5 var(--font-ui);
+  color: var(--color-ink-3);
+}
+
+.pd-section { margin-block-start: clamp(72px, 7vw, 112px); }
+.pd-section-head { margin-block-end: clamp(24px, 2.6vw, 36px); }
+.pd-section-title {
+  margin-block-start: 14px;
+  font: 800 clamp(34px, 3.2vw, 52px) / 1.04 var(--font-display);
+}
+.pd-section-intro {
+  max-width: 52ch;
+  margin-block-start: 14px;
+  font: 400 17px / 1.6 var(--font-body);
+  color: var(--color-ink-2);
+}
+.pd-figure { margin-block-start: clamp(20px, 2vw, 28px); }
+.pd-figure-frame {
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--color-page);
+  box-shadow: 0 24px 48px -32px rgb(0 0 0 / 0.3);
+}
+.pd-figure-frame img { display: block; width: 100%; height: auto; }
+/* slices of one long design: no seams between them */
+.pd-figure-frame--long img + img { margin-block-start: -1px; }
+.pd-figure figcaption {
+  margin-block-start: 10px;
+  font: 500 12px / 1.4 var(--font-ui);
+  color: var(--color-muted);
+}
+
+/* ---------- next project ---------- */
+.pd-next {
+  display: grid;
+  gap: 14px;
+  padding-block: clamp(48px, 5vw, 72px);
+  border-block-start: 1px solid rgb(14 14 14 / 0.14);
+  color: inherit;
+  text-decoration: none;
+}
+.pd-next-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  max-width: 22em;
+  font: 800 clamp(32px, 3.4vw, 56px) / 1.08 var(--font-display);
+  text-wrap: balance;
+  transition: color 0.6s linear;
+}
+.pd-next-arrow { display: inline-block; transition: transform 0.9s var(--ease-out-expo); }
+[dir="rtl"] .pd-next-arrow { scale: -1 1; } /* the arrow points the reading direction */
+@media (hover: hover) {
+  .pd-next:hover .pd-next-title { color: var(--color-accent-ink); }
+  .pd-next:hover .pd-next-arrow { transform: translateX(14px); }
+  [dir="rtl"] .pd-next:hover .pd-next-arrow { transform: translateX(-14px); }
+}
+
+/* ---------- Arabic: no tracking or caps, roomier line height for the Arabic faces ---------- */
+:lang(ar) .pd-title { font-weight: 700; line-height: 1.25; letter-spacing: 0; }
+:lang(ar) .pd-kind,
+:lang(ar) .pd-row dt,
+:lang(ar) .pd-label { letter-spacing: 0; text-transform: none; font-size: 13px; }
+:lang(ar) .pd-chips li { font-size: 13px; }
+:lang(ar) .pd-tag { font-size: 14px; }
+:lang(ar) .pd-tagline,
+:lang(ar) .pd-about-text,
+:lang(ar) .pd-section-intro { line-height: 1.85; }
+:lang(ar) .pd-section-title,
+:lang(ar) .pd-next-title,
+:lang(ar) .pd-related-title { font-weight: 700; line-height: 1.35; }
+:lang(ar) .pd-figure figcaption,
+:lang(ar) .pd-viewer-caption { font-size: 14px; }
+:lang(ar) .pd-viewer-close { font-size: 14px; }
+
+/* ---------- phones ---------- */
+@media (max-width: 699px) {
+  .pd-head { padding-block: 112px 24px; }
+  .pd-title-row { gap: 10px 14px; }
+  .pd-kind { margin-block-end: 0.35em; padding: 7px 12px; font-size: 11px; }
+  .pd-banner-frame { border-radius: 16px; }
+  .pd-figure-frame { border-radius: 12px; }
+  .pd-section { margin-block-start: 64px; }
+  .pd-actions { gap: 12px 18px; }
+  .pd-next-title { font-size: 28px; }
+  .pd-viewer-bar { padding: 10px 16px; }
+  .pd-viewer-caption { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+/* ---------- related ---------- */
+.pd-related { padding-block-start: clamp(48px, 5vw, 72px); border-block-start: 1px solid rgb(14 14 14 / 0.14); }
+.pd-related-title { margin-block-end: clamp(28px, 3vw, 44px); font: 800 clamp(30px, 3vw, 46px) / 1 var(--font-display); }
+
+/* ---------- full-screen viewer (double-click an image) ---------- */
+.pd-figure-frame { position: relative; }
+.pd-figure-frame::after,
+.pd-banner-frame::after {
+  content: attr(data-hint);
+  position: absolute;
+  top: 14px;
+  inset-inline-end: 14px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: rgb(14 14 14 / 0.78);
+  font: 600 12px / 1 var(--font-ui);
+  color: var(--color-card);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.35s linear, transform 0.5s var(--ease-out-expo);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .pd-figure-frame:hover::after,
+  .pd-banner-frame:hover::after { opacity: 1; transform: none; }
+}
+/* touch: no hover, so the hint stays visible (small) — one tap opens the viewer */
+@media (hover: none) {
+  .pd-figure-frame::after,
+  .pd-banner-frame::after {
+    content: attr(data-hint-touch);
+    top: 10px;
+    inset-inline-end: 10px;
+    padding: 6px 10px;
+    font-size: 11px;
+    opacity: 1;
+    transform: none;
+  }
+}
+:lang(ar) .pd-figure-frame::after,
+:lang(ar) .pd-banner-frame::after { font-size: 13px; }
+
+.pd-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 90; /* above the navbar (50), below the custom cursor (100) */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgb(10 10 10 / 0.96);
+  animation: pd-viewer-in 0.35s linear;
+}
+.pd-viewer-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px clamp(16px, 2.4vw, 32px);
+  background: rgb(10 10 10 / 0.9);
+}
+.pd-viewer-caption { font: 500 14px / 1.4 var(--font-ui); color: rgb(245 245 245 / 0.75); }
+.pd-viewer-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid rgb(245 245 245 / 0.3);
+  border-radius: 999px;
+  font: 600 13px / 1 var(--font-ui);
+  color: var(--color-card);
+  white-space: nowrap;
+  transition: border-color 0.35s linear, color 0.35s linear;
+}
+@media (hover: hover) { .pd-viewer-close:hover { border-color: var(--color-accent); color: var(--color-accent); } }
+.pd-viewer-close:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.pd-viewer-body { padding-block-end: 40px; } /* no slide: the view is aligned to the clicked image on open */
+.pd-viewer-body img { display: block; width: 100%; max-width: 2000px; height: auto; margin-inline: auto; }
+.pd-viewer-body img + img { margin-block-start: -1px; }
+.pd-viewer-group + .pd-viewer-group { margin-block-start: 2px; }
+@keyframes pd-viewer-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .pd-viewer { animation: none; }
+}

@@ -1,0 +1,363 @@
+/*
+ * Hero — "Editorial Light" (Figma node 19:294, frame "Hero B — EN (1440)").
+ * Desktop (>= 1024px): the card is a size container and every piece is placed in cqw/cqh
+ * measured from the 1376 x 852 Figma card, so the composition scales as one object.
+ * Below 1024px the same pieces stack in a mobile-first flow.
+ */
+
+.hero {
+  position: relative;
+  padding: 10px;
+  background: var(--color-page);
+}
+
+/* Until GSAP sets the first frame, hide what it animates (no flash of the final state). */
+.hero[data-ready="false"] :is(.hero-card, [data-in], .hero-char, .hero-word, .hero-portrait, .hero-signature, .hero-chip) {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero[data-ready="false"] :is(.hero-card, [data-in], .hero-char, .hero-word, .hero-portrait, .hero-signature, .hero-chip) {
+    visibility: visible;
+  }
+}
+
+.hero-card {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding: 112px clamp(18px, 5vw, 40px) 40px;
+  border-radius: 22px;
+  container-type: inline-size; /* mobile/tablet sizes below are in cqw of the card */
+  background: var(--color-card);
+  box-shadow: 0 40px 80px -10px rgb(0 0 0 / 0.12);
+}
+
+/* ---------- big word + name line ---------- */
+.hero-title {
+  position: relative;
+  z-index: 1;
+  /* as wide as the word, so the name line starts exactly under its first letter */
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  text-align: center;
+}
+.hero-word-mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.04em 0.06em;
+}
+.hero-word {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(50px, 16.4cqw, 170px);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+:lang(ar) .hero-word {
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.25;
+  font-size: clamp(54px, 19cqw, 190px);
+}
+.hero-char {
+  display: inline-block;
+}
+.hero-name {
+  position: relative;
+  z-index: 5;
+  margin-block-start: 2px;
+  font: 600 clamp(17px, 4.4cqw, 26px) / 1.2 var(--font-heading);
+  color: var(--color-ink-2);
+  text-align: start;
+}
+:lang(ar) .hero-name { font-weight: 700; }
+
+/* ---------- portrait stage ---------- */
+.hero-stage {
+  position: relative;
+  height: min(106cqw, 640px);
+  margin-block-start: 10px;
+}
+.hero-portrait {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: 50%;
+  height: 100%;
+  aspect-ratio: var(--photo-ratio);
+  translate: -50% 0;
+}
+.hero-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+}
+.hero-portrait::after {
+  /* bottom fade into the card on small screens (photo is cut at the waist) */
+  content: "";
+  position: absolute;
+  inset: auto -1px -1px;
+  height: 18%;
+  background: linear-gradient(to bottom, transparent, var(--color-card));
+}
+
+.hero-signature {
+  position: absolute;
+  z-index: 3;
+  inset-inline-end: 3%;
+  top: 50%;
+  font: 400 clamp(50px, 16cqw, 140px) / 1 var(--font-script);
+  color: var(--color-accent);
+  white-space: nowrap;
+  rotate: 6deg;
+  pointer-events: none;
+  /* continuous shine: a light band sweeps across the gold letters */
+  background: linear-gradient(105deg, #d49927 0%, #d49927 38%, #fff1c9 48%, #f3c35a 52%, #d49927 62%, #d49927 100%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* room for the script swashes: background-clip only paints inside the box */
+  padding: 0.25em 0.45em;
+  margin: -0.25em -0.45em;
+  animation: signature-shine 5s ease-in-out infinite paused;
+}
+/* toggled by ScrollTrigger: the repaint-based shine stops when the hero is off screen */
+.hero-signature.is-shining { animation-play-state: running; }
+html.is-scrolling .hero-signature { animation-play-state: paused; }
+[dir="rtl"] .hero-signature { animation-direction: reverse; }
+/* the sweep takes ~1.6s of every 5s; the rest of the cycle is static, so nothing repaints */
+@keyframes signature-shine {
+  0% { background-position: 100% 0; }
+  32%, 100% { background-position: 0% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-signature { animation: none; background-position: 100% 0; }
+}
+[dir="rtl"] .hero-signature {
+  rotate: -6deg;
+  font-weight: 700;
+  font-size: clamp(46px, 13cqw, 110px);
+}
+
+/* glass chips */
+.hero-chip {
+  --rot: 0deg;
+  position: absolute;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius-chip);
+  background: rgb(242 242 242 / 0.78);
+  border: 1px solid rgb(255 255 255 / 0.9);
+  box-shadow: 0 8px 12px rgb(0 0 0 / 0.08);
+  /* no backdrop-filter here: chips move on scroll/parallax and a live blur would repaint every frame */
+  font: 700 13px / 1 var(--font-ui);
+  color: var(--color-ink-3);
+  white-space: nowrap;
+  rotate: var(--rot);
+  transition: rotate 0.6s var(--ease-out-expo), scale 0.6s var(--ease-out-expo), box-shadow 0.6s var(--ease-out-expo);
+}
+[dir="rtl"] .hero-chip { rotate: calc(var(--rot) * -1); }
+.hero-chip::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  transition: background-color 0.4s;
+}
+@media (hover: hover) {
+  .hero-chip:hover {
+    rotate: 0deg;
+    scale: 1.06;
+    box-shadow: 0 18px 30px rgb(0 0 0 / 0.12);
+  }
+  .hero-chip:hover::before { background: var(--color-accent); }
+}
+/* small screens: placed in % of the stage and kept inside the card */
+.hero-chip-1 { --rot: 10deg; top: 9%; inset-inline-start: 57%; }
+.hero-chip-2 { --rot: -5deg; top: 71%; inset-inline-start: 2%; }
+/* beside the photo's right arm (viewer's right) */
+.hero-chip-3 { --rot: 6deg; top: 84%; inset-inline-start: 60%; }
+@media (max-width: 1023px) {
+  .hero-chip {
+    gap: 8px;
+    padding: 9px 12px;
+    font-size: 11.5px;
+  }
+}
+
+/* ---------- intro + CTAs ---------- */
+.hero-intro {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-block-start: 24px;
+}
+.hero-intro h2 {
+  font: 700 19px / 1.2 var(--font-heading);
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+.hero-intro p {
+  max-width: 46ch;
+  font: 400 15px / 1.64 var(--font-body);
+  color: var(--color-ink-2);
+}
+:lang(ar) .hero-intro p { font-size: 17px; line-height: 1.8; }
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-block-start: 10px;
+}
+
+@media (max-width: 639px) {
+  /* phones: primary CTA full width, the text link centred under it */
+  .hero-ctas {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .hero-ctas .btn-link { align-self: center; }
+  .hero-ctas .btn-arrowed { justify-content: space-between; }
+}
+
+/* "Scroll to explore" cue (desktop only — touch users don't have a mouse wheel) */
+.hero-scroll {
+  display: none;
+}
+.hero-scroll-wheel {
+  animation: scroll-wheel 1.8s var(--ease-out-quint) infinite paused;
+}
+/* runs only while the hero is on screen (same toggle as the gold shine) */
+.hero-scroll.is-shining .hero-scroll-wheel { animation-play-state: running; }
+@keyframes scroll-wheel {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  70% { transform: translateY(6px); opacity: 0; }
+  100% { transform: translateY(6px); opacity: 0; }
+}
+
+/* ---------- desktop composition ----------
+ * --u is one Figma pixel of the 1376 x 852 card. Using the smaller of the two axes keeps the
+ * composition's proportions on any screen ratio (wide monitors no longer push text together).
+ */
+@media (min-width: 1024px) {
+  .hero {
+    height: 100svh;
+    min-height: 720px;
+    padding: 32px;
+  }
+  .hero-card {
+    container-type: size;
+    display: block;
+    height: 100%;
+    padding: 0;
+    border-radius: var(--radius-card);
+    --u: min(calc(100cqw / 1376), calc(100cqh / 852));
+  }
+
+  .hero-title {
+    position: absolute;
+    top: calc(138 * var(--u));
+    left: 50%;
+    width: calc(1126 * var(--u));
+    translate: -50% 0;
+  }
+  .hero-word-mask { margin-inline: 0; }
+  .hero-word { font-size: calc(267 * var(--u)); letter-spacing: 0.04em; }
+  :lang(ar) .hero-word { letter-spacing: 0; }
+  .hero-name {
+    margin-block-start: calc(-8 * var(--u));
+    font-size: max(18px, calc(26 * var(--u)));
+  }
+  :lang(ar) .hero-title { top: calc(70 * var(--u)); }
+  :lang(ar) .hero-word { font-size: calc(290 * var(--u)); }
+  :lang(ar) .hero-name { margin-block-start: calc(-34 * var(--u)); }
+
+  .hero-stage {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    margin: 0;
+    pointer-events: none;
+  }
+  .hero-stage > * { pointer-events: auto; }
+  .hero-portrait {
+    top: auto;
+    bottom: 0;
+    height: calc(695 * var(--u));
+    pointer-events: auto;
+  }
+  .hero-portrait::after { display: none; }
+
+  /* offsets are measured from the card's centre line, so they mirror cleanly in RTL */
+  .hero-signature {
+    inset-inline: calc(50% + 140 * var(--u)) auto;
+    top: calc(416 * var(--u)); /* 24u below the original 392: more air under "Product" */
+    font-size: calc(170 * var(--u));
+  }
+  [dir="rtl"] .hero-signature {
+    inset-inline: calc(50% + 150 * var(--u)) auto;
+    top: calc(420 * var(--u));
+    font-size: calc(124 * var(--u));
+  }
+  .hero-chip-1 { top: calc(286 * var(--u)); inset-inline: calc(50% + 200 * var(--u)) auto; }
+  .hero-chip-2 { top: calc(500 * var(--u)); inset-inline: calc(50% - 352 * var(--u)) auto; }
+  .hero-chip-3 { top: calc(690 * var(--u)); inset-inline: calc(50% + 214 * var(--u)) auto; }
+
+  .hero-intro {
+    position: absolute;
+    /* anchored to the composition (centre line), not the card edge, so it stays close on wide screens;
+       its width never runs past the portrait (half photo = 290u from the centre line) */
+    --x: max(calc(48 * var(--u)), calc(50cqw - 640 * var(--u))); /* = --hero-margin in globals.css */
+    --side: calc(50cqw - 290 * var(--u) - var(--x) - 16px);
+    inset-inline-start: var(--x);
+    /* the CTA row may use the photo's empty shoulder margin; the paragraph stays clear of it */
+    max-width: calc(var(--side) + 48px);
+    bottom: calc(134 * var(--u));
+    gap: calc(12 * var(--u));
+    margin: 0;
+  }
+  .hero-intro h2 { font-size: max(17px, calc(19 * var(--u))); }
+  .hero-intro p {
+    max-width: min(max(250px, calc(294 * var(--u))), var(--side));
+    font-size: max(13px, calc(14 * var(--u)));
+  }
+  :lang(ar) .hero-intro p {
+    max-width: min(max(300px, calc(350 * var(--u))), var(--side));
+    font-size: max(15px, calc(16 * var(--u)));
+  }
+  .hero-ctas { margin-block-start: calc(10 * var(--u)); }
+
+  .hero-scroll {
+    position: absolute;
+    z-index: 6;
+    bottom: calc(40 * var(--u));
+    left: 50%;
+    translate: -50% 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font: 500 max(13px, calc(15 * var(--u))) / 1 var(--font-ui);
+    color: rgb(255 255 255 / 0.62);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+}
+

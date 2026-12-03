@@ -1,0 +1,9 @@
+# Upload only the site to Vercel — never the raw portfolio sources or working files.
+Portfolio.Mostafa_Azouz_Ui_Ux_Porduct_Designer-*/
+inspration/
+Screenshot*.jpg
+scripts/
+.claude/
+node_modules/
+.next/
+.env*

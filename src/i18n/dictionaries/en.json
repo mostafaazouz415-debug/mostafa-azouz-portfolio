@@ -1,0 +1,199 @@
+{
+  "meta": {
+    "title": "Mostafa Azouz — Senior Product Designer",
+    "description": "Senior Product Designer with 7+ years designing B2B and B2C products across SaaS, ERP, FinTech, healthcare, real estate and e-commerce."
+  },
+  "a11y": {
+    "skipToContent": "Skip to content"
+  },
+  "nav": {
+    "label": "Main",
+    "home": "Back to top",
+    "journey": "My Journey",
+    "howIWork": "How I Work",
+    "work": "Work",
+    "skills": "Skills",
+    "cv": "CV",
+    "talk": "Let's talk",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchLanguage": "العربية",
+    "switchLanguageLabel": "Switch to Arabic"
+  },
+  "hero": {
+    "name": "Mostafa Azouz",
+    "role": "Senior Product Designer",
+    "word": "Product",
+    "script": "Designer",
+    "whatIDo": "What I Do",
+    "intro": "I turn complex business requirements into intuitive, scalable web and mobile products across SaaS, ERP, FinTech and healthcare.",
+    "ctaPrimary": "Connect with me",
+    "ctaSecondary": "See my case studies",
+    "chips": ["UI/UX Designer", "7+ years of experience", "Design Engineer"],
+    "scroll": "Scroll to explore",
+    "photoAlt": "Mostafa Azouz smiling, wearing glasses and a black t-shirt"
+  },
+  "journey": {
+    "label": "About Me",
+    "ribbon": ["7+ Years of Experience", "Product Designer", "UX Designer", "Design Engineer", "UI/UX Developer", "Creative Designer", "Design Thinking", "User Research"],
+    "about": "Hey, I'm Mostafa — a Senior Product Designer and Design Engineer who turns complex business goals into products people love to use. For 7+ years I've designed SaaS, ERP, FinTech, healthcare and e‑commerce products for teams in Saudi Arabia, the UAE and Egypt — leading discovery and UX research, building design systems that scale, and turning my designs into live, responsive websites myself.",
+    "cta": "Start a Project",
+    "cv": "Download CV",
+    "companiesLabel": "Companies I've worked with"
+  },
+  "work": {
+    "label": "Selected Work",
+    "title": "Selected work that solved real business problems",
+    "seeAll": "See all projects",
+    "comingSoon": "Coming soon",
+    "view": "View",
+    "coverAlt": "case study cover"
+  },
+  "projects": {
+    "metaTitle": "All projects — Mostafa Azouz",
+    "metaDescription": "Web apps, dashboards, mobile apps, websites and landing pages designed by Mostafa Azouz across PropTech, FinTech, HealthTech, EdTech and e-commerce.",
+    "label": "All work",
+    "title": "Projects",
+    "intro": "Products I've designed across web apps, mobile, websites and landing pages — for PropTech, FinTech, HealthTech, EdTech and e-commerce teams.",
+    "statProjects": "Projects",
+    "statTypes": "Product types",
+    "filterLabel": "Filter projects by type",
+    "all": "All",
+    "types": {
+      "web-app": "Web Apps & Dashboards",
+      "mobile": "Mobile Apps",
+      "website": "Websites",
+      "landing": "Landing Pages",
+      "freelance": "Freelance Work"
+    },
+    "showing": "Showing {n} projects",
+    "view": "View",
+    "ctaTitle": "Have a project in mind?",
+    "ctaText": "Tell me what you're building — I'll help you shape it, design it and ship it.",
+    "cta": "Let's talk",
+    "back": "Back to home",
+    "detail": {
+      "facts": { "brand": "Brand", "industry": "Industry", "platforms": "Platforms", "services": "Services", "role": "Role", "type": "Type", "focus": "Focus" },
+      "about": "About the project",
+      "chapter": "Chapter",
+      "live": "Live preview",
+      "behance": "View on Behance",
+      "allProjects": "All projects",
+      "comingSoon": "Full case study coming soon — some work is shared in part because of client confidentiality.",
+      "next": "Next project",
+      "related": "You may also like",
+      "hint": "Double-click to expand",
+      "hintTouch": "Tap to expand",
+      "close": "Close",
+      "viewerLabel": "Full-screen view"
+    }
+  },
+  "howIWork": {
+    "label": "How I Work",
+    "title": "Better experiences. Real impact.",
+    "deliverablesLabel": "Deliverables",
+    "steps": [
+      {
+        "title": "Discover",
+        "tagline": "Where it all starts",
+        "items": ["Stakeholder & user interviews", "Competitor & market analysis", "User journey mapping"],
+        "desc": "I start by listening to users, stakeholders and the data. Interviews, analytics and competitor audits reveal what people really need and where the product is losing them, before a single screen is designed.",
+        "deliverables": ["Research insights", "Personas", "Journey maps"]
+      },
+      {
+        "title": "Define",
+        "tagline": "Where clarity meets focus",
+        "items": ["Pain-point synthesis", "Problem framing", "Success KPIs"],
+        "desc": "I turn research into focus. I cluster pain points, align stakeholders on one clear problem statement and agree on the KPIs that define success, so design and business move in the same direction.",
+        "deliverables": ["Problem statement", "Priorities", "KPIs"]
+      },
+      {
+        "title": "Design",
+        "tagline": "Where ideas take shape",
+        "items": ["Information architecture & user flows", "Wireframes & interactive prototypes", "Design systems & usability testing"],
+        "desc": "I explore ideas fast, then shape the strongest into flows, prototypes and polished UI built on a scalable design system. Key decisions are validated with users before they reach development.",
+        "deliverables": ["User flows", "Prototypes", "UI & design system"]
+      },
+      {
+        "title": "Develop",
+        "tagline": "Where design meets code",
+        "items": ["Responsive front-end UI", "Component-based build", "Design-to-code QA"],
+        "desc": "As a Design Engineer (UI/UX Developer), I turn my Figma designs into live, responsive websites myself using AI-assisted development. Clean, reusable components keep the final result true to the design and cut the back-and-forth with engineering.",
+        "deliverables": ["Responsive UI", "Reusable components", "Live product"]
+      },
+      {
+        "title": "Deliver",
+        "tagline": "Where impact is measured",
+        "items": ["Developer handoff & specs", "Design QA & launch support", "Measure & iterate"],
+        "desc": "I partner with product and engineering from handoff to launch, with clear specs and design QA. After release, I track the KPIs we set, learn from real usage and keep improving the product.",
+        "deliverables": ["Dev-ready specs", "Quality launch", "Continuous improvement"]
+      }
+    ],
+    "ai": "Powered by AI workflows that help me research, explore and ship faster.",
+    "aiTools": ["Claude", "Figma Make", "Lovable", "GitHub Copilot", "MCP"]
+  },
+  "contact": {
+    "label": "Let's talk",
+    "title": "Let's work together",
+    "intro": "Have a product to design, a complex workflow to simplify, or a team that needs a designer? Tell me about it.",
+    "email": "Email",
+    "phone": "Phone / WhatsApp",
+    "location": "Based in",
+    "locationValue": "Giza, Egypt · Open to remote",
+    "socials": "Find me on",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyLabel": "Copy email address",
+    "status": "Available for flexible engagements",
+    "form": {
+      "name": "Full name",
+      "namePh": "Your name",
+      "email": "Email address",
+      "emailPh": "you@company.com",
+      "subject": "Subject",
+      "subjectPh": "What is it about?",
+      "message": "Your message",
+      "messagePh": "Tell me about your product, goals and timeline",
+      "send": "Send message",
+      "sending": "Sending…",
+      "sent": "Thank you — your message was sent. I'll get back to you soon.",
+      "error": "Something went wrong. Please try again or email me at",
+      "empty": "—",
+      "mailSubject": "New message from your portfolio"
+    },
+    "socialNames": {
+      "linkedin": "LinkedIn",
+      "behance": "Behance",
+      "whatsapp": "WhatsApp",
+      "portfolio": "Portfolio (Google Drive)"
+    },
+    "prompt": "Have a project in mind?",
+    "big": "Let's work",
+    "bigLabel": "Email Mostafa",
+    "rights": "© 2026 Mostafa Azouz",
+    "madeBy": "Designed & built by me",
+    "backToTop": "Back to top"
+  },
+  "skills": {
+    "label": "Skills & Tools",
+    "title": "The toolkit behind every product",
+    "hint": "Tap or drag them"
+  },
+  "intro": {
+    "lead": "Every great idea starts with a vision.",
+    "steps": ["Discover.", "Research.", "Strategy.", "Ideate.", "Design.", "Prototype.", "Develop.", "Optimize."],
+    "final": "Impact.",
+    "tagline": "Ideas into experiences.",
+    "skip": "Skip intro",
+    "soundOn": "Sound on",
+    "soundOff": "Sound off",
+    "soundTap": "Tap for sound"
+  },
+  "chapters": {
+    "label": "Page chapters",
+    "items": ["Home", "About Me", "Skills", "Work", "How I Work", "Let's talk"]
+  },
+  "cursor": {
+    "view": "View"
+  }
+}
