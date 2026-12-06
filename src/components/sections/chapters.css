@@ -712,7 +712,6 @@ html.is-scrolling .contact-status-dot::after,
   align-items: center;
   gap: 6px 12px;
   text-align: start;
-  cursor: pointer;
 }
 .contact-copy-email {
   min-width: 0;

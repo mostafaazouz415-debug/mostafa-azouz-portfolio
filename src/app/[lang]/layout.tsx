@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Navbar } from "@/components/ui/Navbar";
 import { ChapterProgress } from "@/components/ui/ChapterProgress";
-import { Cursor } from "@/components/ui/Cursor";
 import { Intro, introGateScript } from "@/components/sections/intro/Intro";
 
 const CHAPTER_IDS = ["top", "journey", "skills", "work", "how-i-work", "contact"] as const;
@@ -62,7 +61,6 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           />
           <Intro copy={dict.intro} />
           {children}
-          <Cursor />
         </SmoothScroll>
       </body>
     </html>

@@ -94,7 +94,6 @@ main {
   font: 700 14px/1 var(--font-body);
   white-space: nowrap;
   text-decoration: none;
-  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 :lang(ar) .btn { font-size: 16px; }
@@ -320,65 +319,47 @@ li:hover > .chapter-tip,
   .chapter-counter, .chapter-ring, .chapter-tip { transition: none; }
 }
 
-/* ---------- Custom cursor ---------- */
-.cursor-ring,
-.cursor-dot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 100;
-  pointer-events: none;
-  border-radius: 50%;
-  visibility: hidden;
-  will-change: transform;
+/* ---------- Cursor ----------
+   A plain arrow drawn as a native CSS cursor image (no script, no lag — Mostafa, 2026-12-06).
+   Its colour follows the background: black on light chapters, white on dark ones
+   ([data-tone="dark"], the intro, the full-screen viewer), gold on anything you can click. */
+:root {
+  --cursor-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2v17.5l4.6-4.4 3.1 6.6 2.6-1.2-3.1-6.5H16.6z' fill='%230e0e0e' stroke='%23ffffff' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, auto;
+  --cursor-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2v17.5l4.6-4.4 3.1 6.6 2.6-1.2-3.1-6.5H16.6z' fill='%23f5f5f5' stroke='%230e0e0e' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, auto;
+  --cursor-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2v17.5l4.6-4.4 3.1 6.6 2.6-1.2-3.1-6.5H16.6z' fill='%23d49927' stroke='%230e0e0e' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, pointer;
 }
-/* No mix-blend-mode: blending a moving fixed layer forces the whole page to re-composite every
-   frame. The cursor switches colour on dark sections instead (html[data-cursor-tone="dark"]). */
-.cursor-ring {
-  width: 36px;
-  height: 36px;
-  border: 1px solid rgb(14 14 14 / 0.6);
-  transition: background-color 0.35s, border-color 0.35s;
+html { cursor: var(--cursor-ink); }
+[data-tone="dark"],
+.intro,
+.pd-viewer { cursor: var(--cursor-light); }
+a,
+button,
+summary,
+label[for],
+select,
+[role="button"],
+[data-cursor],
+[data-cursor] *,
+.skill-pill { cursor: var(--cursor-gold); }
+input,
+textarea { cursor: text; }
+/* over a project: the original "View" disc (ink circle, light label — Arabic: عرض), now a native
+   cursor image centred on the pointer, so it needs no script */
+/* a 72px ink disc with a white rim around the 15px label; a sharper image for high-DPI screens
+   (cursor images are capped at 128px, hence 1.75×) */
+[data-cursor="view"],
+[data-cursor="view"] * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Ccircle cx='36' cy='36' r='34.5' fill='%230e0e0e' stroke='%23ffffff' stroke-width='1.5'/%3E%3Ctext x='36' y='41' text-anchor='middle' font-family='Segoe UI,system-ui,Helvetica,Arial,sans-serif' font-size='15' font-weight='600' fill='%23ffffff'%3EView%3C/text%3E%3C/svg%3E") 36 36, pointer;
+  cursor: -webkit-image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Ccircle cx='36' cy='36' r='34.5' fill='%230e0e0e' stroke='%23ffffff' stroke-width='1.5'/%3E%3Ctext x='36' y='41' text-anchor='middle' font-family='Segoe UI,system-ui,Helvetica,Arial,sans-serif' font-size='15' font-weight='600' fill='%23ffffff'%3EView%3C/text%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='126' height='126' viewBox='0 0 72 72'%3E%3Ccircle cx='36' cy='36' r='34.5' fill='%230e0e0e' stroke='%23ffffff' stroke-width='1.5'/%3E%3Ctext x='36' y='41' text-anchor='middle' font-family='Segoe UI,system-ui,Helvetica,Arial,sans-serif' font-size='15' font-weight='600' fill='%23ffffff'%3EView%3C/text%3E%3C/svg%3E") 1.75x) 36 36, pointer;
 }
-html[data-cursor-tone="dark"] .cursor-ring { border-color: rgb(245 245 245 / 0.75); }
-html[data-cursor-tone="dark"] .cursor-dot { background: var(--color-card); }
-.cursor-view {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 100;
-  display: grid;
-  place-items: center;
-  width: 92px;
-  height: 92px;
-  border-radius: 50%;
-  background: var(--color-ink);
-  color: var(--color-card);
-  font: 600 14px / 1 var(--font-ui);
-  pointer-events: none;
-  visibility: hidden;
-  will-change: transform;
+:lang(ar) [data-cursor="view"],
+:lang(ar) [data-cursor="view"] * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Ccircle cx='36' cy='36' r='34.5' fill='%230e0e0e' stroke='%23ffffff' stroke-width='1.5'/%3E%3Ctext x='36' y='42' text-anchor='middle' font-family='Segoe UI,Tahoma,sans-serif' font-size='16' font-weight='600' fill='%23ffffff'%3E%D8%B9%D8%B1%D8%B6%3C/text%3E%3C/svg%3E") 36 36, pointer;
+  cursor: -webkit-image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Ccircle cx='36' cy='36' r='34.5' fill='%230e0e0e' stroke='%23ffffff' stroke-width='1.5'/%3E%3Ctext x='36' y='42' text-anchor='middle' font-family='Segoe UI,Tahoma,sans-serif' font-size='16' font-weight='600' fill='%23ffffff'%3E%D8%B9%D8%B1%D8%B6%3C/text%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='126' height='126' viewBox='0 0 72 72'%3E%3Ccircle cx='36' cy='36' r='34.5' fill='%230e0e0e' stroke='%23ffffff' stroke-width='1.5'/%3E%3Ctext x='36' y='42' text-anchor='middle' font-family='Segoe UI,Tahoma,sans-serif' font-size='16' font-weight='600' fill='%23ffffff'%3E%D8%B9%D8%B1%D8%B6%3C/text%3E%3C/svg%3E") 1.75x) 36 36, pointer;
 }
-.cursor-ring[data-state="hover"],
-html[data-cursor-tone="dark"] .cursor-ring[data-state="hover"] {
-  border-color: var(--color-accent);
-  background: rgb(212 153 39 / 0.14);
-}
-.cursor-ring[data-state="invert"] {
-  border-color: transparent;
-  background: rgb(212 153 39 / 0.22);
-}
-.cursor-dot {
-  width: 6px;
-  height: 6px;
-  background: var(--color-ink);
-}
-@media (hover: hover) and (pointer: fine) {
-  html.has-cursor,
-  html.has-cursor * {
-    cursor: none !important;
-  }
-}
+/* the big hero word turns gold under the pointer, so the cursor stays ink there */
+[data-cursor="invert"],
+[data-cursor="invert"] * { cursor: var(--cursor-ink); }
 
 @media (prefers-reduced-motion: reduce) {
   .btn-solid::before,

@@ -92,6 +92,7 @@ export function HeroClient({ copy, rtl, photo }: Props) {
           // inner wrapper, not .hero-title: that one is centred with CSS `translate`, which GSAP
           // would fold into its own x and then animate away (the word jumped sideways)
           layer(".hero-title-inner", -14),
+          layer(".hero-word-outline", -14), // moves exactly with the word it outlines
           layer(".hero-signature", 22),
           layer(".hero-chip-1", 30),
           layer(".hero-chip-2", -26),
@@ -108,7 +109,27 @@ export function HeroClient({ copy, rtl, photo }: Props) {
           });
         };
         const chars = rtl ? [] : q(".hero-char");
-        const settleChars = () => gsap.to(chars, { y: 0, color: "#0e0e0e", duration: 0.6, ease: "power3.out", overwrite: "auto" });
+        const outlineChars = rtl ? [] : q(".hero-outline-char");
+        const settleChars = () => {
+          gsap.to(chars, { y: 0, color: "#0e0e0e", duration: 0.6, ease: "power3.out", overwrite: "auto" });
+          gsap.to(outlineChars, { y: 0, autoAlpha: 0, duration: 0.4, ease: "power2.out", overwrite: "auto" });
+        };
+
+        // keep the outline copy exactly on the real word (measured, so fonts/sizes always match)
+        const outline = q(".hero-word-outline")[0] as HTMLElement | undefined;
+        const realWord = q(".hero-word-mask .hero-word")[0] as HTMLElement | undefined;
+        const outlineWord = q(".hero-word-outline .hero-word")[0] as HTMLElement | undefined;
+        const alignOutline = () => {
+          if (!outline || !realWord || !outlineWord) return;
+          const a = realWord.getBoundingClientRect();
+          const b = outlineWord.getBoundingClientRect();
+          outline.style.left = `${(parseFloat(outline.style.left) || 0) + (a.left - b.left)}px`;
+          outline.style.top = `${(parseFloat(outline.style.top) || 0) + (a.top - b.top)}px`;
+        };
+        entrance.add(alignOutline);
+        const onResize = () => alignOutline();
+        window.addEventListener("resize", onResize);
+        cleanups.push(() => window.removeEventListener("resize", onResize));
         const onLeave = () => {
           layers.forEach((l) => {
             l.x(0);
@@ -128,9 +149,17 @@ export function HeroClient({ copy, rtl, photo }: Props) {
 
         // each serif letter lifts and warms to gold under the cursor
         if (!rtl) {
-          chars.forEach((c) => {
-            const enter = () => gsap.to(c, { y: -14, color: "#d49927", duration: 0.5, ease: "expo.out", overwrite: "auto" });
-            const leave = () => gsap.to(c, { y: 0, color: "#0e0e0e", duration: 0.9, ease: "elastic.out(1, 0.45)", overwrite: "auto" });
+          chars.forEach((c, i) => {
+            const o = outlineChars[i];
+            const enter = () => {
+              alignOutline();
+              gsap.to(c, { y: -14, color: "#d49927", duration: 0.5, ease: "expo.out", overwrite: "auto" });
+              if (o) gsap.to(o, { y: -14, autoAlpha: 1, duration: 0.5, ease: "expo.out", overwrite: "auto" });
+            };
+            const leave = () => {
+              gsap.to(c, { y: 0, color: "#0e0e0e", duration: 0.9, ease: "elastic.out(1, 0.45)", overwrite: "auto" });
+              if (o) gsap.to(o, { y: 0, autoAlpha: 0, duration: 0.45, ease: "power2.out", overwrite: "auto" });
+            };
             c.addEventListener("pointerenter", enter);
             c.addEventListener("pointerleave", leave);
             cleanups.push(() => {
@@ -212,6 +241,19 @@ export function HeroClient({ copy, rtl, photo }: Props) {
               sizes="(min-width: 1024px) 42vw, 90vw"
             />
           </div>
+          {/* an outline-only copy of the big word, above the photo and aligned on the real word:
+              a lifted letter shows its outline over the face, so the "d" still reads as a d */}
+          {!rtl && (
+            <span className="hero-word-outline" aria-hidden="true">
+              <span className="hero-word">
+                {[...copy.word].map((ch, i) => (
+                  <span key={i} className="hero-outline-char">
+                    {ch}
+                  </span>
+                ))}
+              </span>
+            </span>
+          )}
           <span className="hero-signature" aria-hidden="true">
             {copy.script}
           </span>

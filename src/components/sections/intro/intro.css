@@ -55,7 +55,6 @@ html.intro-active .intro {
   font: 500 12px / 1 var(--font-ui);
   letter-spacing: 0.08em;
   color: rgb(245 245 245 / 0.45);
-  cursor: pointer;
   transition: color 0.3s;
 }
 .intro-skip:hover { color: var(--color-card); }
@@ -72,7 +71,6 @@ html.intro-active .intro {
   font: 500 12px / 1 var(--font-ui);
   letter-spacing: 0.08em;
   color: rgb(245 245 245 / 0.45);
-  cursor: pointer;
   transition: color 0.3s;
 }
 :lang(ar) .intro-sound,
@@ -90,5 +88,3 @@ html.intro-active .intro {
 /* chrome waits for the intro: paused at its first (hidden) frame */
 html.intro-active .nav-header,
 html.intro-active .chapter-progress { animation-play-state: paused; }
-html.intro-active .cursor-ring,
-html.intro-active .cursor-dot { opacity: 0; }
