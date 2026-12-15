@@ -388,8 +388,9 @@ export const allProjects: Project[] = [
 const bySlug = (slug: string) => allProjects.find((p) => p.slug === slug)!;
 
 /** Home page selection, in Mostafa's order (2026-12-02: Broker takes Fanni's place, Fanni goes
- * last, Siwaar and Itqan swap places). Projects without a case study yet show "Coming soon". */
-export const featuredProjects: Project[] = ["igate-accelerator", "deal-broker", "fast-cash", "itqan-al-quran", "dubizzle", "siwaar", "fanni"].map(bySlug);
+ * last, Siwaar and Itqan swap places). Projects without a case study yet show "Coming soon".
+ * 2026-12-06: Medical Healthcare temporarily takes Fanni's place until Fanni's case study is ready. */
+export const featuredProjects: Project[] = ["igate-accelerator", "deal-broker", "fast-cash", "itqan-al-quran", "dubizzle", "siwaar", "medical"].map(bySlug);
 
 /** Companies from the CV, shown in the moving strip (text wordmarks until real logos arrive). */
 export const companies = [

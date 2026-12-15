@@ -103,7 +103,73 @@ const lt = (n: string, height: number, caption: string): CaseImage => ({
   caption,
 });
 
+const iq = (n: string, height: number, caption: string, width = 1920): CaseImage => ({
+  src: `/images/work/itqan-al-quran/${n}.webp`,
+  width,
+  height,
+  caption,
+});
+
 export const caseStudies: Record<string, CaseStudy> = {
+  "itqan-al-quran": {
+    kind: "UI/UX Case Study",
+    tagline: "A daily companion for recitation, memorization and worship.",
+    banner: iq("01-cover", 1125, "Itqan Al-Quran — case study cover"),
+    brand: "Itqan Al-Quran",
+    industry: "Faith & education · Quran learning",
+    platforms: "Website · Arabic & English",
+    services: ["UX Research", "Competitor Analysis", "User Persona", "Information Architecture", "User Flow", "UI Design", "Design System"],
+    role: "Product Designer",
+    links: { behance: "https://www.behance.net/gallery/260024911/Itqan-Al-Quran-Islamic-Website-UXUI-Case-Study" },
+    about: [
+      "A companion website for the Itqan app that also serves visitors directly — with prayer times, Islamic articles and daily adhkar — while guiding them from discovery to download. Its audience is Quran readers, beginners and families.",
+      "Readers struggle to track recitation and memorization, to find a reciter that helps them focus, and to stay focused through ads, paywalls and tools scattered across apps. Itqan brings the essential tools into one calm, ad-free place: flashcards for memorization, a choice of reciters, and goals that encourage consistency.",
+    ],
+    sections: [
+      {
+        label: "01",
+        title: "Overview",
+        intro: "The brand, the project, the problem it solves and a four-phase design-thinking process.",
+        images: [
+          iq("02-logo", 960, "Logo"),
+          iq("03-overview", 1790, "Overview"),
+          iq("04-problem-solution", 1500, "Problem & solution"),
+          iq("05-design-process", 1918, "Design process & timeline — empathize, define, ideate, design"),
+        ],
+      },
+      {
+        label: "02",
+        title: "Research",
+        intro: "How the leading Quran apps compare, and who the reader is — backed by research and interviews with real users.",
+        images: [
+          iq("06-competitor-analysis", 1628, "Competitor analysis — feature comparison"),
+          iq("07-user-persona", 3428, "User persona & key insights"),
+        ],
+      },
+      {
+        label: "03",
+        title: "Structure & flow",
+        intro: "Eight sections that bring worship tools, content and the app download into one structure, and the journey from a first visit to a daily habit.",
+        images: [
+          iq("08-website-mockup-tablet", 1440, "The website on tablet"),
+          iq("09-information-architecture", 1847, "Information architecture"),
+          iq("10-user-flow", 3785, "User flow — core journey"),
+        ],
+      },
+      {
+        label: "04",
+        title: "Visual design",
+        intro: "A calm visual language inspired by Islamic identity, and every key page of the website.",
+        images: [
+          iq("11-brand-identity", 1504, "Brand identity"),
+          iq("12-typography-color", 2651, "Typography & colour"),
+          iq("13-home-showcase", 2300, "Home page showcase"),
+          iq("14-key-screens", 4096, "Key screens — page by page", 1775),
+          iq("15-thank-you", 1847, "Thank you"),
+        ],
+      },
+    ],
+  },
   "lottomatica-hr": {
     tagline: "People, teams and projects — one clear HR dashboard.",
     banner: lt("01-slide-16-9-6", 1120, "Lottomatica HR dashboard — cover"),
