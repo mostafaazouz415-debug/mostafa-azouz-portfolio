@@ -371,6 +371,7 @@ export const allProjects: Project[] = [
       ar: "تتبع مباشر للطلبات مع السائق والمسار والمسافة وتقدم التوصيل، بعرض خطي وعرض على الخريطة.",
     },
     tags: { en: ["Logistics", "Dashboard", "Maps"], ar: ["الخدمات اللوجستية", "لوحات تحكم", "الخرائط"] },
+    cover: cover("earth-track-orders/01", 2000, 1422),
   },
   {
     slug: "sign-up",
@@ -382,6 +383,7 @@ export const allProjects: Project[] = [
       ar: "شاشة تسجيل نظيفة وودودة تطلب أقل وتشرح أكثر.",
     },
     tags: { en: ["Onboarding", "UI"], ar: ["تهيئة المستخدم", "تصميم الواجهات"] },
+    cover: cover("sign-up/01", 2000, 1422),
   },
 ];
 
