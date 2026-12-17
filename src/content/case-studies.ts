@@ -397,6 +397,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     about: [
       "BROKER is built for the pace and trust the Gulf property market demands. It brings listings, map-based discovery, custom property requests and legal authentication into a single, seamless platform.",
       "Gulf real estate was fragmented and traditional. With BROKER, a buyer just submits a request, and the platform manages the search, verification and budget matching — all in one trusted place.",
+      "BROKER was designed in 2020. In 2026, Darek was added on top of it: an AI real-estate assistant that lets buyers search, raise requests and track them in one chat, on web and mobile.",
     ],
     sections: [
       {
@@ -427,20 +428,36 @@ export const caseStudies: Record<string, CaseStudy> = {
         intro: "Structuring the platform, and the path from logging in to a submitted request.",
         images: [
           db("10-information-architecture", 1769, "Information architecture — structuring the platform"),
-          db("11-user-flow", 3214, "User flow — from log in to a submitted request"),
+          db("11-user-flow", 4500, "User flow — from log in to a submitted request, or just ask Darek"),
           db("12-frame-2147231067", 1557, "The BROKER website"),
         ],
       },
       {
         label: "04",
         title: "UI design",
-        intro: "Bilingual design guidelines, the key screens that move a buyer to a deal, and the mobile app.",
+        intro: "Bilingual design guidelines and the key screens that move a buyer to a deal.",
         images: [
           db("13-design-guidelines-option-2", 2135, "Design guidelines — DIN Next LT W23, bilingual Arabic & Latin"),
           db("14-key-screens", 3781, "Key screens — the moments that move a buyer to a deal"),
-          db("15-mobile-app-showcase", 1667, "Mobile app — from a single request to offers in your pocket"),
-          db("16-frame-2147231069", 4360, "The full website & app"),
-          db("17-thank-you", 1292, "Thank you for watching"),
+        ],
+      },
+      {
+        label: "05",
+        title: "Darek · AI assistant (2026)",
+        intro: "A 2026 update: Darek turns BROKER into a conversation — search, request and track in one chat, backed by an automated listing matcher.",
+        images: [
+          db("15-meet-darek-ai-assistant", 1944, "Meet Darek, your real-estate assistant"),
+          db("16-behind-darek-automation", 2251, "The engine behind Darek — n8n, Gemini and RAG matching listings to each buyer"),
+        ],
+      },
+      {
+        label: "06",
+        title: "Web & mobile app",
+        intro: "The mobile app and the full product across web and mobile.",
+        images: [
+          db("17-mobile-app-showcase", 1667, "Mobile app — from a single request to offers in your pocket"),
+          db("18-frame-2147231069", 4360, "The full website & app"),
+          db("19-thank-you", 1292, "Thank you for watching"),
         ],
       },
     ],
