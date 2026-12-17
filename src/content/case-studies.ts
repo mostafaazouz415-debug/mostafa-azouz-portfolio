@@ -393,7 +393,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     industry: "PropTech · Real estate, Saudi Arabia",
     platforms: "Website & mobile app (Arabic / English)",
     services: ["User Research", "Competitor Analysis", "User Personas", "Information Architecture", "User Flows", "Wireframing", "Visual Design", "Web & App Delivery"],
-    role: "UI/UX Designer",
+    role: "UI/UX Designer & Design Engineer",
     about: [
       "BROKER is built for the pace and trust the Gulf property market demands. It brings listings, map-based discovery, custom property requests and legal authentication into a single, seamless platform.",
       "Gulf real estate was fragmented and traditional. With BROKER, a buyer just submits a request, and the platform manages the search, verification and budget matching — all in one trusted place.",
