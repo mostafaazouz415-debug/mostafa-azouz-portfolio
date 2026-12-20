@@ -1,9 +1,9 @@
 // Site-wide facts agreed with Mostafa (see the portfolio-planning skill). Language-neutral data only.
 export const site = {
   heroPhoto: {
-    src: "/images/hero/mostafa.webp",
-    width: 1371,
-    height: 1700,
+    src: "/images/hero/mostafa-2026.webp",
+    width: 787,
+    height: 992,
   },
   // new name whenever the CV changes, so no browser serves a cached old copy (old path keeps the same file)
   cv: "/cv/Mostafa-Azouz-CV-2026.pdf",
