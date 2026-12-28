@@ -667,11 +667,6 @@ html.is-scrolling .marquee-track { animation-play-state: paused; }
     transform: translateY(-4px);
   }
 }
-/* small phones: five buttons still fit on one row */
-@media (max-width: 389px) {
-  .contact-socials { gap: 8px; }
-  .contact-social { width: 44px; height: 44px; }
-}
 .contact-social:focus-visible { background: var(--color-accent); color: var(--color-ink); }
 
 /* status pill (top of the details card) */

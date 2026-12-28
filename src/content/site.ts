@@ -17,7 +17,6 @@ export const site = {
     behance: "https://www.behance.net/mostafa-Azoz",
     github: "https://github.com/mostafaazouz415-debug",
     portfolio: "https://drive.google.com/drive/folders/11gZh3Z63KA8kdNpIyDKZE98cm4pLAgDg",
-    github: "https://github.com/mostafaazouz415-debug",
     // contact form delivery: Web3Forms emails every submission to the address the access key was
     // created with. The key is public by design (it can only send to that address), so it lives in
     // the code and works on any host without extra setup.
