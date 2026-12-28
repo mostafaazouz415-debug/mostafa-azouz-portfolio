@@ -128,6 +128,20 @@ main {
 @media (hover: hover) {
 }
 
+/* outline variant: ink border on a clear pill; on hover the gold fill sweeps in and the border lights up */
+.btn-outline {
+  background: transparent;
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1.5px var(--color-ink);
+  transition: box-shadow 0.9s linear;
+}
+.btn-outline .btn-circle { background: var(--color-ink); color: #fff; }
+@media (hover: hover) {
+  .btn-outline:hover { box-shadow: inset 0 0 0 1.5px var(--color-accent), 0 0 0 4px color-mix(in srgb, var(--color-accent) 22%, transparent); }
+  .btn-outline:hover::before { transform: scaleX(1); }
+}
+.btn-outline:focus-visible { box-shadow: inset 0 0 0 1.5px var(--color-accent), 0 0 0 4px color-mix(in srgb, var(--color-accent) 22%, transparent); }
+
 /* label + arrow circle (the circle "reloads" its arrow on hover; the label never moves) */
 .btn-arrowed {
   gap: 14px;

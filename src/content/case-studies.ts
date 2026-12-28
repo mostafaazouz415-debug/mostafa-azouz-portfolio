@@ -27,7 +27,8 @@ export type CaseStudy = {
   services: string[];
   role: string;
   about: string[];
-  links?: { behance?: string; live?: string };
+  /** video: an mp4 in /public, opened from a play button on the banner */
+  links?: { behance?: string; live?: string; video?: string };
   sections: CaseSection[];
 };
 
@@ -401,7 +402,11 @@ export const caseStudies: Record<string, CaseStudy> = {
     platforms: "B2B web app (Arabic / English)",
     services: ["UX Research", "Competitor Analysis", "User Personas", "Information Architecture", "User Flows", "Wireframes", "UI Design", "Design System"],
     role: "Product Designer",
-    links: { behance: "https://www.behance.net/gallery/260546913/Fanni-Business-B2B-SaaS-Dashboard-UXUI-Case-Study" },
+    links: {
+      live: "https://business.fanni.sa/",
+      behance: "https://www.behance.net/gallery/260546913/Fanni-Business-B2B-SaaS-Dashboard-UXUI-Case-Study",
+      video: "/videos/fanni-business-walkthrough.mp4",
+    },
     about: [
       "Fanni began as a Saudi home-maintenance service for individuals, then moved into B2B with Fanni Business. I designed the web app that lets companies book maintenance across all their properties and units, manage their teams with spending approvals, and pay from one shared wallet.",
       "Property managers and residential compounds were booking through Fanni's consumer app, one job at a time — with scattered requests, clashing schedules and unpredictable costs. Fanni Business gives them one platform, an annual subscription with a loaded wallet, and the live status and cost of every project and building.",

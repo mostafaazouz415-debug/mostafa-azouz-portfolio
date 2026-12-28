@@ -8,8 +8,8 @@ import { prefersReducedMotion } from "@/lib/motion";
 type Props = {
   href: string;
   label: string;
-  /** solid = black pill; accent = gold pill; link = underlined text (underline redraws). */
-  variant?: "solid" | "accent" | "link";
+  /** solid = black pill; accent = gold pill; outline = ink border, gold fill on hover; link = underlined text (underline redraws). */
+  variant?: "solid" | "accent" | "outline" | "link";
   className?: string;
   /** opens in a new tab (files, other sites) */
   external?: boolean;
@@ -71,7 +71,7 @@ export function ActionLink({ href, label, variant = "solid", className = "", ext
       onClick={onClick}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener" : undefined}
-      className={`btn btn-press btn-arrowed ${variant === "accent" ? "btn-solid btn-accent" : "btn-solid"} ${className}`}
+      className={`btn btn-press btn-arrowed btn-solid ${variant === "accent" ? "btn-accent" : variant === "outline" ? "btn-outline" : ""} ${className}`}
     >
       <span className="btn-text">{label}</span>
       <span className="btn-circle" aria-hidden="true">

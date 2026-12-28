@@ -6,6 +6,7 @@ import { allProjects, pick, pickList, projectTypes, type Project } from "@/conte
 import { getCaseStudy } from "@/content/case-studies";
 import { Star } from "@/components/ui/Star";
 import { ActionLink } from "@/components/ui/ActionLink";
+import { VideoButton, VideoModal, VideoPlayButton } from "@/components/projects/ProjectVideo";
 import { DetailReveal } from "@/components/projects/DetailReveal";
 
 export async function generateStaticParams() {
@@ -41,7 +42,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/work/[s
   const sameType = ordered.filter((p) => p.type === project.type && p.slug !== slug);
   const related = [...sameType, ...ordered.filter((p) => p.type !== project.type)].slice(0, 3);
 
-  const title = pick(project.title, locale).split(" — ")[0];
+  const title = pick(project.title, locale).split(/ — | \| /)[0];
   const banner = cs?.banner ?? (project.cover ? { src: project.cover.src, width: project.cover.width, height: project.cover.height, caption: pick(project.name, locale) } : null);
 
   const facts: { label: string; value: string | string[]; wide?: boolean }[] = cs
@@ -79,7 +80,10 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/work/[s
         <div className="pd-banner pw-inner" data-reveal>
           <div className="pd-banner-frame" {...(banner ? hint : {})}>
             {banner ? (
-              <Image src={banner.src} alt={banner.caption} width={banner.width} height={banner.height} sizes="(min-width: 1440px) 1300px, 92vw" quality={85} preload />
+              <>
+                <Image src={banner.src} alt={banner.caption} width={banner.width} height={banner.height} sizes="(min-width: 1440px) 1300px, 92vw" quality={85} preload />
+                {cs?.links?.video && <VideoPlayButton label={d.playVideo} />}
+              </>
             ) : (
               <div className="pw-ph pd-banner-ph" aria-hidden="true">
                 <span className="pw-ph-type">{t.types[project.type]}</span>
@@ -113,7 +117,9 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/work/[s
               </dl>
               <div className="pd-actions">
                 {cs?.links?.live && <ActionLink href={cs.links.live} label={d.live} variant="solid" external />}
-                {cs?.links?.behance && <ActionLink href={cs.links.behance} label={d.behance} variant="solid" external />}
+                {/* next to a live site, Behance steps back to an outline button */}
+                {cs?.links?.behance && <ActionLink href={cs.links.behance} label={d.behance} variant={cs.links.live ? "outline" : "solid"} external />}
+                {cs?.links?.video && <VideoButton label={d.video} />}
                 <ActionLink href={`/${locale}/work`} label={d.allProjects} variant="link" />
               </div>
             </div>
@@ -225,6 +231,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/work/[s
           </div>
         </section>
       </DetailReveal>
+      {cs?.links?.video && <VideoModal src={cs.links.video} title={title} closeLabel={d.close} />}
     </main>
   );
 }

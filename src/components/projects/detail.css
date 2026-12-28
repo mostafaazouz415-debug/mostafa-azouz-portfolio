@@ -302,7 +302,51 @@
 .pd-viewer-group + .pd-viewer-group { margin-block-start: 2px; }
 @keyframes pd-viewer-in { from { opacity: 0; } }
 
+/* ---------- walkthrough video ---------- */
+.pd-play {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: clamp(64px, 7vw, 96px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-ink);
+  box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.45);
+  translate: -50% -50%;
+  transition: scale 0.4s var(--ease-out-quint), background-color 0.35s linear, color 0.35s linear;
+}
+[dir="rtl"] .pd-play { translate: 50% -50%; }
+.pd-play svg { margin-inline-start: 4px; }
+[dir="rtl"] .pd-play svg { margin-inline-start: 0; margin-inline-end: 4px; transform: none; }
+/* soft pulse so the button reads as "play me"; off when motion is reduced */
+.pd-play-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--color-accent);
+  animation: pd-play-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+/* transform + opacity only (performance budget) */
+@keyframes pd-play-pulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  70%, 100% { transform: scale(1.5); opacity: 0; }
+}
+@media (hover: hover) {
+  .pd-play:hover { scale: 1.08; background: var(--color-ink); color: var(--color-accent); }
+}
+.pd-play:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 4px; }
+
+.pd-video { display: flex; flex-direction: column; overflow: hidden; }
+.pd-video-stage { flex: 1; display: grid; place-items: center; min-height: 0; padding: clamp(12px, 3vw, 40px); }
+.pd-video-el { display: block; width: auto; max-width: 100%; max-height: 100%; border-radius: 14px; background: #000; }
+
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] { opacity: 1; transform: none; transition: none; }
   .pd-viewer { animation: none; }
+  .pd-play-ring { animation: none; }
 }

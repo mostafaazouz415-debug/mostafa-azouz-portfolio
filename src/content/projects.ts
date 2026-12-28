@@ -70,13 +70,13 @@ export const allProjects: Project[] = [
     slug: "fanni",
     type: "web-app",
     name: { en: "Fanni", ar: "فنّي" },
-    title: { en: "Fanni Business — every maintenance order, under control", ar: "فنّي للأعمال — كل طلبات الصيانة تحت السيطرة" },
+    title: { en: "Fanni Business | B2B SaaS Dashboard | UX/UI Case Study", ar: "فنّي للأعمال | لوحة تحكم SaaS للشركات | دراسة حالة UX/UI" },
     summary: {
       en: "A property-maintenance dashboard to create, track and close service orders across buildings and units.",
       ar: "لوحة تحكم لصيانة العقارات لإنشاء طلبات الخدمة ومتابعتها وإغلاقها عبر المباني والوحدات.",
     },
     tags: { en: ["Operations", "PropTech", "Dashboard"], ar: ["العمليات", "العقارات", "لوحات تحكم"] },
-    cover: cover("fanni-business", 2000, 1125),
+    cover: { src: "/images/work/fanni/01-cover.webp", width: 2000, height: 1600 },
   },
   {
     slug: "igate-admin",
@@ -393,8 +393,9 @@ const bySlug = (slug: string) => allProjects.find((p) => p.slug === slug)!;
  * last, Siwaar and Itqan swap places). Projects without a case study yet show "Coming soon".
  * 2026-12-06: Medical Healthcare temporarily takes Fanni's place until Fanni's case study is ready.
  * 2026-12-17: iGate Accelerator UI & Design System goes second.
- * 2026-12-28: Fanni's case study is ready, so Fanni comes back; Medical Healthcare stays, after it. */
-export const featuredProjects: Project[] = ["igate-accelerator", "igate-accelerator-ui", "deal-broker", "fast-cash", "itqan-al-quran", "dubizzle", "siwaar", "fanni", "medical"].map(bySlug);
+ * 2026-12-28: Fanni's case study is ready, so Fanni comes back; Medical Healthcare stays, after it.
+ * 2026-12-28: Fanni takes Fast Cash's place, Fast Cash takes Broker's, Broker takes Fanni's. */
+export const featuredProjects: Project[] = ["igate-accelerator", "igate-accelerator-ui", "fast-cash", "fanni", "itqan-al-quran", "dubizzle", "siwaar", "deal-broker", "medical"].map(bySlug);
 
 /** Companies from the CV, shown in the moving strip (text wordmarks until real logos arrive). */
 export const companies = [
