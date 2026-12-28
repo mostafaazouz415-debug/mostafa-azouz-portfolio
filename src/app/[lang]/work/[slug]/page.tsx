@@ -6,7 +6,7 @@ import { allProjects, pick, pickList, projectTypes, type Project } from "@/conte
 import { getCaseStudy } from "@/content/case-studies";
 import { Star } from "@/components/ui/Star";
 import { ActionLink } from "@/components/ui/ActionLink";
-import { VideoButton, VideoModal, VideoPlayButton } from "@/components/projects/ProjectVideo";
+import { VideoModal, VideoPlayButton } from "@/components/projects/ProjectVideo";
 import { DetailReveal } from "@/components/projects/DetailReveal";
 
 export async function generateStaticParams() {
@@ -119,7 +119,6 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/work/[s
                 {cs?.links?.live && <ActionLink href={cs.links.live} label={d.live} variant="solid" external />}
                 {/* next to a live site, Behance steps back to an outline button */}
                 {cs?.links?.behance && <ActionLink href={cs.links.behance} label={d.behance} variant={cs.links.live ? "outline" : "solid"} external />}
-                {cs?.links?.video && <VideoButton label={d.video} />}
                 <ActionLink href={`/${locale}/work`} label={d.allProjects} variant="link" />
               </div>
             </div>

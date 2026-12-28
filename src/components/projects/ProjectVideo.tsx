@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type SyntheticEvent } from "react";
 import { useLenis } from "lenis/react";
 
-// A project's walkthrough video: a play button on the banner and a "Watch video" button both open
+// A project's walkthrough video: a play button on the banner opens
 // one full-screen player. Nothing is downloaded until it opens (no autoplay on the page itself).
 
 const OPEN = "pd:video-open";
@@ -35,18 +35,6 @@ export function VideoPlayButton({ label }: { label: string }) {
     >
       <span className="pd-play-ring" aria-hidden="true" />
       <PlayIcon size={26} />
-    </button>
-  );
-}
-
-/** pill button for the facts column, same shape as the other actions */
-export function VideoButton({ label }: { label: string }) {
-  return (
-    <button type="button" className="btn btn-press btn-arrowed btn-solid btn-outline" data-cursor="hover" onClick={openVideo}>
-      <span className="btn-text">{label}</span>
-      <span className="btn-circle" aria-hidden="true">
-        <PlayIcon />
-      </span>
     </button>
   );
 }
@@ -96,7 +84,23 @@ function Player({ src, title, closeLabel, onClose }: { src: string; title: strin
         </button>
       </div>
       <div className="pd-video-stage">
-        <video className="pd-video-el" src={src} controls autoPlay playsInline preload="metadata" onClick={stop} />
+        <video
+          className="pd-video-el"
+          src={src}
+          controls
+          autoPlay
+          playsInline
+          preload="metadata"
+          onClick={stop}
+          onLoadedMetadata={(e) => {
+            // size the player to the file's real proportions (16:9 until then)
+            const v = e.currentTarget;
+            if (!v.videoWidth || !v.videoHeight) return;
+            v.style.setProperty("--ar", `${v.videoWidth} / ${v.videoHeight}`);
+            v.style.setProperty("--ar-n", String(v.videoWidth));
+            v.style.setProperty("--ar-d", String(v.videoHeight));
+          }}
+        />
       </div>
     </div>
   );
