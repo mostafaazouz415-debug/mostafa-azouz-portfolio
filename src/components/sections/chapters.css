@@ -642,12 +642,13 @@ html.is-scrolling .marquee-track { animation-play-state: paused; }
   padding-block-start: clamp(24px, 2.6vw, 32px);
   border-block-start: 1px solid var(--k-line);
 }
-.contact-socials { display: flex; flex-wrap: wrap; gap: 10px; }
+/* one row on every screen: the five buttons shrink a little on narrow phones (never under ~44px) */
+.contact-socials { display: grid; grid-template-columns: repeat(5, minmax(0, 50px)); gap: clamp(6px, 2vw, 10px); }
 .contact-social {
   display: grid;
   place-items: center;
-  width: 50px;
-  height: 50px;
+  width: 100%;
+  aspect-ratio: 1;
   border: 1px solid var(--k-line);
   border-radius: 14px;
   background: #fff;

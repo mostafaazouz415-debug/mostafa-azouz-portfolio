@@ -15,6 +15,7 @@ export const site = {
     whatsapp: "https://wa.me/201019297612",
     linkedin: "https://www.linkedin.com/in/mostafa-azouz",
     behance: "https://www.behance.net/mostafa-Azoz",
+    github: "https://github.com/mostafaazouz415-debug",
     portfolio: "https://drive.google.com/drive/folders/11gZh3Z63KA8kdNpIyDKZE98cm4pLAgDg",
     github: "https://github.com/mostafaazouz415-debug",
     // contact form delivery: Web3Forms emails every submission to the address the access key was
