@@ -417,7 +417,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         title: "The challenge",
         intro: "A smart B2B platform that simplifies maintenance booking for property owners and teams, paid from one wallet.",
         images: [
-          fn("02-overview-v2", 1423, "Overview — a smart B2B platform for maintenance booking"),
+          fn("02-overview-v3", 1423, "Overview — a smart B2B platform for maintenance booking"),
           fn("03-problem-solution", 1461, "Problem & solution — from B2C to B2B"),
           fn("04-product-at-a-glance", 1458, "The product at a glance — booking, properties, team approvals and one wallet"),
         ],
@@ -473,7 +473,7 @@ export const caseStudies: Record<string, CaseStudy> = {
           fn("20-order-flow-service-type", 2000, "Order flow — many services in one order, each with its price per unit"),
           fn("21-mockup-fanni-team-big-laptop", 1575, "The Fanni team, at your service"),
           fn("22-other-screens", 2292, "Other screens"),
-          fn("23-thank-you", 1563, "Thank you for watching"),
+          fn("23-thank-you-v2", 1563, "Thank you for watching"),
         ],
       },
     ],
