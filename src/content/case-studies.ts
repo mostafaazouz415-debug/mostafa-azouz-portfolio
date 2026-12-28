@@ -417,7 +417,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         title: "The challenge",
         intro: "A smart B2B platform that simplifies maintenance booking for property owners and teams, paid from one wallet.",
         images: [
-          fn("02-overview", 1423, "Overview — a smart B2B platform for maintenance booking"),
+          fn("02-overview-v2", 1423, "Overview — a smart B2B platform for maintenance booking"),
           fn("03-problem-solution", 1461, "Problem & solution — from B2C to B2B"),
           fn("04-product-at-a-glance", 1458, "The product at a glance — booking, properties, team approvals and one wallet"),
         ],
