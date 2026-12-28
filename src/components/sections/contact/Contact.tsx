@@ -5,7 +5,7 @@ import { site } from "@/content/site";
 import { Star } from "@/components/ui/Star";
 import { ContactMotion } from "./ContactMotion";
 import { CopyEmail, BackToTop, ContactForm } from "./ContactClient";
-import { ArrowIcon, BehanceIcon, FolderIcon, LinkedInIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "./icons";
+import { ArrowIcon, BehanceIcon, FolderIcon, GitHubIcon, LinkedInIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "./icons";
 
 /**
  * Last chapter (ink, full bleed). Layout after the reference's "Contact me" block, without a form
@@ -24,6 +24,7 @@ export async function Contact() {
     { href: c.behance, label: t.socialNames.behance, icon: <BehanceIcon /> },
     { href: c.whatsapp, label: t.socialNames.whatsapp, icon: <WhatsAppIcon /> },
     { href: c.portfolio, label: t.socialNames.portfolio, icon: <FolderIcon /> },
+    { href: c.github, label: t.socialNames.github, icon: <GitHubIcon /> },
   ];
 
   const arrowCircle = (
