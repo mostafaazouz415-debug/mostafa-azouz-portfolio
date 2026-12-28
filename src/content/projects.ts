@@ -395,7 +395,7 @@ const bySlug = (slug: string) => allProjects.find((p) => p.slug === slug)!;
  * 2026-12-17: iGate Accelerator UI & Design System goes second.
  * 2026-12-28: Fanni's case study is ready, so Fanni comes back; Medical Healthcare stays, after it.
  * 2026-12-28: Fanni takes Fast Cash's place, Fast Cash takes Broker's, Broker takes Fanni's. */
-export const featuredProjects: Project[] = ["igate-accelerator", "igate-accelerator-ui", "deal-broker", "fanni", "itqan-al-quran", "dubizzle", "siwaar", "fast-cash", "medical"].map(bySlug);
+export const featuredProjects: Project[] = ["igate-accelerator", "igate-accelerator-ui", "deal-broker", "fanni", "itqan-al-quran", "fast-cash", "siwaar", "dubizzle", "medical"].map(bySlug);
 
 /** Companies from the CV, shown in the moving strip (text wordmarks until real logos arrive). */
 export const companies = [
