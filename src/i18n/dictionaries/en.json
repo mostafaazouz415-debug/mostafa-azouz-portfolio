@@ -166,7 +166,8 @@
       "linkedin": "LinkedIn",
       "behance": "Behance",
       "whatsapp": "WhatsApp",
-      "portfolio": "Portfolio (Google Drive)"
+      "portfolio": "Portfolio (Google Drive)",
+      "github": "GitHub"
     },
     "prompt": "Have a project in mind?",
     "big": "Let's work",

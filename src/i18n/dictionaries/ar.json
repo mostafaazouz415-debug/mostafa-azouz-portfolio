@@ -166,7 +166,8 @@
       "linkedin": "LinkedIn",
       "behance": "Behance",
       "whatsapp": "واتساب",
-      "portfolio": "معرض الأعمال (Google Drive)"
+      "portfolio": "معرض الأعمال (Google Drive)",
+      "github": "GitHub"
     },
     "prompt": "عندك مشروع في بالك؟",
     "big": "لنبدأ",
