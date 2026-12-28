@@ -46,7 +46,7 @@ export const allProjects: Project[] = [
     slug: "igate-accelerator",
     type: "web-app",
     name: { en: "iGate", ar: "iGate" },
-    title: { en: "iGate Accelerator — UX Case Study", ar: "مسرّعة iGate — دراسة حالة تجربة المستخدم" },
+    title: { en: "iGate Accelerator — FinTech UX Case Study", ar: "مسرّعة iGate — دراسة حالة تجربة المستخدم في التقنية المالية" },
     summary: {
       en: "How a workspace for early-stage founders was shaped: from research and personas to the architecture that takes an idea to an investor pitch.",
       ar: "كيف تشكّلت مساحة عمل للمؤسسين في المراحل المبكرة: من البحث والشخصيات إلى البنية التي تنقل الفكرة إلى عرض للمستثمرين.",
@@ -58,7 +58,7 @@ export const allProjects: Project[] = [
     slug: "igate-accelerator-ui",
     type: "web-app",
     name: { en: "iGate", ar: "iGate" },
-    title: { en: "iGate Accelerator — Design System, UI & Mockups", ar: "مسرّعة iGate — نظام التصميم والواجهات والموك أب" },
+    title: { en: "iGate Accelerator — FinTech Design System, UI & Mockups", ar: "مسرّعة iGate — نظام التصميم والواجهات والموك أب للتقنية المالية" },
     summary: {
       en: "The design system and high-fidelity product: ideas, advisory, chat, financial models, cap tables, promotion and subscriptions.",
       ar: "نظام التصميم والمنتج بدقة عالية: الأفكار، الاستشارات، المحادثة، النماذج المالية، جداول الملكية، الترويج والاشتراكات.",
@@ -117,7 +117,7 @@ export const allProjects: Project[] = [
     slug: "fast-cash",
     type: "mobile",
     name: { en: "Fast Cash", ar: "فاست كاش" },
-    title: { en: "Fast Cash — a wallet that feels effortless", ar: "فاست كاش — محفظة بلا تعقيد" },
+    title: { en: "Fast Cash — a FinTech wallet that feels effortless", ar: "فاست كاش — محفظة مالية رقمية بلا تعقيد" },
     summary: {
       en: "An electronic wallet app with bank-wallet services, from top-up to transfer, in a few clear steps.",
       ar: "تطبيق محفظة إلكترونية بخدمات المحفظة البنكية، من الشحن حتى التحويل بخطوات واضحة.",
