@@ -68,6 +68,13 @@ const db = (n: string, height: number, caption: string, width = 2000): CaseImage
   caption,
 });
 
+const fn = (n: string, height: number, caption: string): CaseImage => ({
+  src: `/images/work/fanni/${n}.webp`,
+  width: 2000,
+  height,
+  caption,
+});
+
 const sw = (n: string, height: number, caption: string): CaseImage => ({
   src: `/images/work/siwaar/${n}.webp`,
   width: 2000,
@@ -382,6 +389,87 @@ export const caseStudies: Record<string, CaseStudy> = {
         title: "The website",
         intro: "The full Arabic, right-to-left website and a landing page built to turn visitors into service requests.",
         images: [sw("05", 2685, "The website"), sw("06", 7195, "Landing page"), sw("07", 1877, "Great products happen where business goals meet user needs")],
+      },
+    ],
+  },
+  fanni: {
+    kind: "UI/UX Case Study",
+    tagline: "Keeping every property running, from the first booking to the finished visit.",
+    banner: fn("01-cover", 1600, "Fanni Business — UI/UX case study cover"),
+    brand: "Fanni Business",
+    industry: "Property maintenance services · Saudi Arabia",
+    platforms: "B2B web app (Arabic / English)",
+    services: ["UX Research", "Competitor Analysis", "User Personas", "Information Architecture", "User Flows", "Wireframes", "UI Design", "Design System"],
+    role: "Product Designer",
+    links: { behance: "https://www.behance.net/gallery/260546913/Fanni-Business-B2B-SaaS-Dashboard-UXUI-Case-Study" },
+    about: [
+      "Fanni began as a Saudi home-maintenance service for individuals, then moved into B2B with Fanni Business. I designed the web app that lets companies book maintenance across all their properties and units, manage their teams with spending approvals, and pay from one shared wallet.",
+      "Property managers and residential compounds were booking through Fanni's consumer app, one job at a time — with scattered requests, clashing schedules and unpredictable costs. Fanni Business gives them one platform, an annual subscription with a loaded wallet, and the live status and cost of every project and building.",
+    ],
+    sections: [
+      {
+        label: "01",
+        title: "The challenge",
+        intro: "A smart B2B platform that simplifies maintenance booking for property owners and teams, paid from one wallet.",
+        images: [
+          fn("02-overview", 1423, "Overview — a smart B2B platform for maintenance booking"),
+          fn("03-problem-solution", 1461, "Problem & solution — from B2C to B2B"),
+          fn("04-product-at-a-glance", 1458, "The product at a glance — booking, properties, team approvals and one wallet"),
+        ],
+      },
+      {
+        label: "02",
+        title: "Process",
+        intro: "Design thinking in four phases, from the first brief to developer handoff.",
+        images: [
+          fn("05-design-process-b", 1292, "Design process — empathize, define, ideate, design"),
+          fn("06-project-timeline", 1189, "Project timeline — four steps that shaped Fanni Business"),
+        ],
+      },
+      {
+        label: "03",
+        title: "Research",
+        intro: "What each role needs, what people value and complain about, the competition, and the manager we design for.",
+        images: [
+          fn("07-what-each-role-needs", 1208, "What each role needs from us"),
+          fn("08-research-analysis", 1397, "Research analysis — what people value, and what they complain about"),
+          fn("09-competitor-analysis", 1643, "Competitor analysis — who is strong, and what is still missing"),
+          fn("10-persona", 1679, "User persona — one manager running maintenance across many compounds"),
+          fn("11-problem-how-might-we", 1708, "Problem statement & how might we"),
+        ],
+      },
+      {
+        label: "04",
+        title: "Structure & flows",
+        intro: "How the platform is organised, and the path a manager takes from signing in to a placed order.",
+        images: [
+          fn("12-information-architecture", 1848, "Information architecture — from signing in to every area a manager uses"),
+          fn("13-mockup-tablet-ad-reports", 1733, "You run the property. Fanni runs the maintenance."),
+          fn("14-user-flow", 1747, "User flow — from signing in to a placed order"),
+          fn("15-wireframes", 1563, "Wireframes — every key screen, first as a wireframe"),
+        ],
+      },
+      {
+        label: "05",
+        title: "Design system",
+        intro: "One set of colours, type, components and icons that keeps every screen consistent.",
+        images: [
+          fn("16-design-system-color-typography", 2250, "Color & typography — Readex Pro"),
+          fn("17-components", 3445, "Components"),
+          fn("18-icons-services", 1197, "Icons & services — one icon style for every maintenance service"),
+        ],
+      },
+      {
+        label: "06",
+        title: "Key screens",
+        intro: "One screen for spend, visits and every order, and an order flow that books many services at once.",
+        images: [
+          fn("19-dashboard", 2560, "Dashboard — spend, visits and every order across all properties"),
+          fn("20-order-flow-service-type", 2000, "Order flow — many services in one order, each with its price per unit"),
+          fn("21-mockup-fanni-team-big-laptop", 1575, "The Fanni team, at your service"),
+          fn("22-other-screens", 2292, "Other screens"),
+          fn("23-thank-you", 1563, "Thank you for watching"),
+        ],
       },
     ],
   },
