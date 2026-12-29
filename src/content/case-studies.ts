@@ -821,21 +821,16 @@ export const caseStudies: Record<string, CaseStudy> = {
       {
         label: "04",
         title: "From research to design",
-        intro: "How the findings became the product's structure: information architecture and the core user flow.",
-        images: [
-          ux("14-research-to-design", 2000, 2217, "Research to design"),
-          ux("16-information-architecture", 2000, 2288, "Information architecture"),
-          ux("17-user-flow", 2000, 2243, "User flow"),
-        ],
-      },
-      {
-        label: "05",
-        title: "Product modules",
-        intro: "Key modules of the workspace that grew out of this work.",
+        // order follows the Figma file (Accelerator Case Study, node 2:18233), module covers included
+        intro: "How the findings became the product: its main modules, the information architecture and the core user flow.",
         images: [
           ux("13-marketing-cover", 2000, 1600, "Marketing model"),
+          ux("14-research-to-design", 2000, 2217, "Research to design"),
           ux("15-promote-cover", 2000, 1600, "Promote your startup"),
+          ux("16-information-architecture", 2000, 2288, "Information architecture"),
           ux("18-subscriptions-cover", 2000, 1444, "Subscriptions"),
+          ux("17-user-flow", 2000, 2243, "User flow"),
+          ux("19-the-end", 2000, 1867, "The end — thank you"),
         ],
       },
     ],
