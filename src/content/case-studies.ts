@@ -784,7 +784,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       "iGate Accelerator gives early-stage founders one place to develop an idea, test the assumptions behind it and prepare a business plan and pitch. Founders walk in with an idea and walk out with a business model, a financial plan, a funding strategy and a pitch investors can't ignore.",
       "I led the UX process, aligned feature requirements with stakeholders and investors, and followed the product through development — meeting developers to explain each requirement, then verifying what had been implemented.",
     ],
-    links: { behance: "https://www.behance.net/gallery/258217623/iGate-Accelerator-UX-Case-Study" },
+    links: { behance: "https://www.behance.net/gallery/258217623/iGate-Accelerator-UX-Case-Study", video: "/videos/igate-accelerator-ux.mp4" },
     sections: [
       {
         label: "01",
